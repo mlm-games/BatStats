@@ -498,5 +498,9 @@
         <item>Mikroampéry (µA)</item>
         <item>Miliampéry (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Nabito asi za %1$s</string>
+    <string name="eta_empty">Vybito asi za %1$s</string>
 </resources>
     

@@ -478,5 +478,9 @@
         <item>Mikroampeeri (µA)</item>
         <item>Milliampeeri (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Täynnä arviolta: %1$s</string>
+    <string name="eta_empty">Tyhjä arviolta: %1$s</string>
 </resources>
     

@@ -478,5 +478,9 @@
         <item>Μικροαμπέρ (µA)</item>
         <item>Μιλιαμπέρ (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Πλήρης σε περίπου %1$s</string>
+    <string name="eta_empty">Άδεια σε περίπου %1$s</string>
 </resources>
     

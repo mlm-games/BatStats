@@ -498,5 +498,9 @@
         <item>מיקרואמפר (µA)</item>
         <item>מיליאמפר (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">טעינה מלאה בעוד כ-%1$s</string>
+    <string name="eta_empty">הסוללה תתרוקן בעוד כ-%1$s</string>
 </resources>
     

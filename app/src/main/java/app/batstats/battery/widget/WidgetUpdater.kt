@@ -87,7 +87,7 @@ object WidgetUpdater {
     private fun updateTime(ctx: Context, s: BatterySample) {
         val mgr = AppWidgetManager.getInstance(ctx)
         val ids = mgr.getAppWidgetIds(ComponentName(ctx, BatteryTimeWidget::class.java))
-        val eta = TimeEstimator.etaString(s) ?: "—"
+        val eta = TimeEstimator.etaString(ctx, s) ?: "—"
         val rv = createRemoteViews(ctx).apply {
             setTextViewText(R.id.title, "ETA")
             setTextViewText(R.id.value, eta)

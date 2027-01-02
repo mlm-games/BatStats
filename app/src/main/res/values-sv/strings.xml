@@ -478,5 +478,9 @@
         <item>Mikroampere (µA)</item>
         <item>Milliampere (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Fulladdat om ca %1$s</string>
+    <string name="eta_empty">Urladdat om ca %1$s</string>
 </resources>
     

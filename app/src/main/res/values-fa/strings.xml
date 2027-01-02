@@ -478,5 +478,9 @@
         <item>میکروآمپر (µA)</item>
         <item>میلی‌آمپر (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">شارژ کامل تا حدود %1$s دیگر</string>
+    <string name="eta_empty">اتمام باتری تا حدود %1$s دیگر</string>
 </resources>
     

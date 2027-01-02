@@ -465,5 +465,18 @@
     <string name="deep_idling_count">深いアイドル回数</string>
     <string name="light_idling_time">軽いアイドル時間</string>
     <string name="light_idling_count">軽いアイドル回数</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">電流の単位</string>
+    <string name="current_unit_desc">端末がバッテリー電流を報告する単位です。電流が 0 mA と表示される場合や極端に高い場合にのみ変更してください</string>
+    <string name="current_multiplier">電流の倍率</string>
+    <string name="current_multiplier_desc">一部のデュアルセルバッテリー搭載端末など、電流の一部しか報告しない端末を補正します</string>
+    <string name="current_multiplier_suggestion">推奨倍率: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">この端末の充電量カウンターに基づく測定値です。タップして適用</string>
+    <string-array name="current_unit_options">
+        <item>自動</item>
+        <item>マイクロアンペア (µA)</item>
+        <item>ミリアンペア (mA)</item>
+    </string-array>
 </resources>
     

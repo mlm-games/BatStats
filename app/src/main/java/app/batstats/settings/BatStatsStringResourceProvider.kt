@@ -27,6 +27,10 @@ private val settingsResources: Map<String, Int> = mapOf(
     BatStatsSettingsKeys.SHOW_DRAIN_NOTIFICATION_DESCRIPTION to
         R.string.show_drain_notification_desc,
     BatStatsSettingsKeys.TRACK_FOREGROUND_APPS to R.string.track_foreground_apps,
+    BatStatsSettingsKeys.CURRENT_UNIT to R.string.current_unit,
+    BatStatsSettingsKeys.CURRENT_UNIT_DESCRIPTION to R.string.current_unit_desc,
+    BatStatsSettingsKeys.CURRENT_MULTIPLIER to R.string.current_multiplier,
+    BatStatsSettingsKeys.CURRENT_MULTIPLIER_DESCRIPTION to R.string.current_multiplier_desc,
     BatStatsSettingsKeys.DETAILED_STATS_INTERVAL to R.string.detailed_stats_interval,
     BatStatsSettingsKeys.DETAILED_STATS_INTERVAL_DESCRIPTION to
         R.string.detailed_stats_interval_desc,
@@ -69,6 +73,8 @@ private val settingsResources: Map<String, Int> = mapOf(
     BatStatsSettingsKeys.SCREEN_OFF_SAMPLING_OPTIONS to R.array.screen_off_sampling_options,
     BatStatsSettingsKeys.DETAILED_STATS_INTERVAL_OPTIONS to
         R.array.detailed_stats_interval_options,
+    BatStatsSettingsKeys.CURRENT_UNIT_OPTIONS to R.array.current_unit_options,
+    BatStatsSettingsKeys.CURRENT_MULTIPLIER_OPTIONS to R.array.current_multiplier_options,
     BatStatsSettingsKeys.THEME_OPTIONS to R.array.theme_options,
     BatStatsSettingsKeys.CHART_TIME_RANGE_OPTIONS to R.array.chart_time_range_options,
     BatStatsSettingsKeys.TEMPERATURE_UNIT_OPTIONS to R.array.temperature_unit_options,

@@ -465,5 +465,18 @@
     <string name="deep_idling_count">深度静默次数</string>
     <string name="light_idling_time">浅层静默时间</string>
     <string name="light_idling_count">浅层静默次数</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">电流单位</string>
+    <string name="current_unit_desc">设备报告电池电流所用的单位。仅当电流显示为 0 mA 或明显过高时才需更改</string>
+    <string name="current_multiplier">电流倍数</string>
+    <string name="current_multiplier_desc">修正仅报告部分电流的设备，例如某些双电芯设备</string>
+    <string name="current_multiplier_suggestion">建议倍数：%1$s</string>
+    <string name="current_multiplier_suggestion_desc">根据此设备的电量计数器测得。点按即可应用</string>
+    <string-array name="current_unit_options">
+        <item>自动</item>
+        <item>微安 (µA)</item>
+        <item>毫安 (mA)</item>
+    </string-array>
 </resources>
     

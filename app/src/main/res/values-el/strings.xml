@@ -465,5 +465,18 @@
     <string name="deep_idling_count">Αριθμός βαθιάς αδράνειας</string>
     <string name="light_idling_time">Χρόνος ελαφριάς αδράνειας</string>
     <string name="light_idling_count">Αριθμός ελαφριάς αδράνειας</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Μονάδα ρεύματος</string>
+    <string name="current_unit_desc">Μονάδα στην οποία η συσκευή αναφέρει το ρεύμα της μπαταρίας. Αλλάξτε τη μόνο αν το ρεύμα εμφανίζεται ως 0 mA ή είναι υπερβολικά υψηλό</string>
+    <string name="current_multiplier">Πολλαπλασιαστής ρεύματος</string>
+    <string name="current_multiplier_desc">Διορθώνει συσκευές που αναφέρουν μόνο μέρος του ρεύματος, όπως ορισμένες με μπαταρία δύο στοιχείων</string>
+    <string name="current_multiplier_suggestion">Προτεινόμενος πολλαπλασιαστής: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Μετρήθηκε με βάση τον μετρητή φορτίου της συσκευής. Πατήστε για εφαρμογή</string>
+    <string-array name="current_unit_options">
+        <item>Αυτόματα</item>
+        <item>Μικροαμπέρ (µA)</item>
+        <item>Μιλιαμπέρ (mA)</item>
+    </string-array>
 </resources>
     

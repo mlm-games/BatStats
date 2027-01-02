@@ -465,5 +465,18 @@
     <string name="deep_idling_count">Tiefe Leerlaufanzahl</string>
     <string name="light_idling_time">Leichte Leerlaufzeit</string>
     <string name="light_idling_count">Leichte Leerlaufanzahl</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Stromeinheit</string>
+    <string name="current_unit_desc">Einheit, in der das Gerät den Batteriestrom meldet. Nur ändern, wenn der Strom als 0 mA oder viel zu hoch angezeigt wird</string>
+    <string name="current_multiplier">Strommultiplikator</string>
+    <string name="current_multiplier_desc">Korrigiert Geräte, die nur einen Teil des Stroms melden, z. B. einige mit Dual-Cell-Akku</string>
+    <string name="current_multiplier_suggestion">Empfohlener Multiplikator: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Anhand des Ladungszählers dieses Geräts gemessen. Zum Anwenden tippen</string>
+    <string-array name="current_unit_options">
+        <item>Automatisch</item>
+        <item>Mikroampere (µA)</item>
+        <item>Milliampere (mA)</item>
+    </string-array>
 </resources>
     

@@ -475,5 +475,18 @@
     <string name="deep_idling_count">Broj dubokog mirovanja</string>
     <string name="light_idling_time">Vrijeme laganog mirovanja</string>
     <string name="light_idling_count">Broj laganog mirovanja</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Jedinica struje</string>
+    <string name="current_unit_desc">Jedinica u kojoj uređaj prijavljuje struju baterije. Promijenite je samo ako se struja prikazuje kao 0 mA ili je previsoka</string>
+    <string name="current_multiplier">Množitelj struje</string>
+    <string name="current_multiplier_desc">Ispravlja uređaje koji prijavljuju samo dio struje, primjerice neke s dvoćelijskom baterijom</string>
+    <string name="current_multiplier_suggestion">Predloženi množitelj: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Izmjereno prema brojaču naboja ovog uređaja. Dodirnite za primjenu</string>
+    <string-array name="current_unit_options">
+        <item>Automatski</item>
+        <item>Mikroamperi (µA)</item>
+        <item>Miliamperi (mA)</item>
+    </string-array>
 </resources>
     

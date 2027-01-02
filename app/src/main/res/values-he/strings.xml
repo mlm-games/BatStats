@@ -485,5 +485,18 @@
     <string name="deep_idling_count">ספירת צינור עמוק</string>
     <string name="light_idling_time">זמן צינור קל</string>
     <string name="light_idling_count">ספירת צינור קל</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">יחידת זרם</string>
+    <string name="current_unit_desc">היחידה שבה המכשיר מדווח על זרם הסוללה. יש לשנות רק אם הזרם מוצג כ-0 mA או גבוה מדי</string>
+    <string name="current_multiplier">מכפיל זרם</string>
+    <string name="current_multiplier_desc">מתקן מכשירים שמדווחים רק על חלק מהזרם, כגון חלק מהמכשירים עם סוללה דו-תאית</string>
+    <string name="current_multiplier_suggestion">מכפיל מוצע: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">נמדד לפי מונה הטעינה של מכשיר זה. יש להקיש כדי להחיל</string>
+    <string-array name="current_unit_options">
+        <item>אוטומטי</item>
+        <item>מיקרואמפר (µA)</item>
+        <item>מיליאמפר (mA)</item>
+    </string-array>
 </resources>
     

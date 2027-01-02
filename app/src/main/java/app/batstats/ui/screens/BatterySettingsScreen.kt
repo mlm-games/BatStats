@@ -25,11 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.batstats.R
 import app.batstats.battery.BatteryGraph
+import app.batstats.battery.util.BatteryCurrentReader
 import app.batstats.settings.AppSettings
 import app.batstats.settings.AppSettingsSchema
 import app.batstats.settings.Data
@@ -72,9 +74,11 @@ fun BatterySettingsScreen(
     onExportData: () -> Unit,
     initialCategory: String? = null,
     vm: SettingsViewModel = koinViewModel(),
-    stringProvider: StringResourceProvider = koinInject()
+    stringProvider: StringResourceProvider = koinInject(),
+    currentReader: BatteryCurrentReader = koinInject()
 ) {
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val suggestedMultiplier by currentReader.suggestedMultiplierIndex.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val snackbarHost = remember { SnackbarHostState() }
@@ -195,6 +199,22 @@ fun BatterySettingsScreen(
                                     onOpenSlider = {
                                         currentField = field
                                         showSlider = true
+                                    }
+                                )
+                            }
+
+                            val suggestion = suggestedMultiplier
+                            if (entry.category == General::class && suggestion != null &&
+                                suggestion != settings.currentMultiplierIndex
+                            ) {
+                                SettingsAction(
+                                    title = stringResource(
+                                        R.string.current_multiplier_suggestion,
+                                        stringArrayResource(R.array.current_multiplier_options)[suggestion]
+                                    ),
+                                    description = stringResource(R.string.current_multiplier_suggestion_desc),
+                                    onClick = {
+                                        vm.updateSetting(AppSettings::currentMultiplierIndex.name, suggestion)
                                     }
                                 )
                             }

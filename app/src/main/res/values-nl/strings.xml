@@ -465,5 +465,18 @@
     <string name="deep_idling_count">Aantal diepe inactiviteit</string>
     <string name="light_idling_time">Lichte inactiviteitstijd</string>
     <string name="light_idling_count">Aantal lichte inactiviteit</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Stroomeenheid</string>
+    <string name="current_unit_desc">Eenheid waarin het apparaat de batterijstroom meldt. Wijzig dit alleen als de stroom als 0 mA wordt weergegeven of veel te hoog is</string>
+    <string name="current_multiplier">Stroomvermenigvuldiger</string>
+    <string name="current_multiplier_desc">Corrigeert apparaten die slechts een deel van de stroom melden, zoals sommige met een batterij met twee cellen</string>
+    <string name="current_multiplier_suggestion">Voorgestelde vermenigvuldiger: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Gemeten aan de hand van de ladingsteller van dit apparaat. Tik om toe te passen</string>
+    <string-array name="current_unit_options">
+        <item>Automatisch</item>
+        <item>Microampère (µA)</item>
+        <item>Milliampère (mA)</item>
+    </string-array>
 </resources>
     

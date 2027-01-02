@@ -465,5 +465,18 @@
     <string name="deep_idling_count">Số lần nhàn rỗi sâu</string>
     <string name="light_idling_time">Thời gian nhàn rỗi nhẹ</string>
     <string name="light_idling_count">Số lần nhàn rỗi nhẹ</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Đơn vị dòng điện</string>
+    <string name="current_unit_desc">Đơn vị mà thiết bị dùng để báo dòng điện của pin. Chỉ thay đổi nếu dòng điện hiển thị là 0 mA hoặc quá cao</string>
+    <string name="current_multiplier">Hệ số dòng điện</string>
+    <string name="current_multiplier_desc">Hiệu chỉnh các thiết bị chỉ báo một phần dòng điện, chẳng hạn một số máy dùng pin hai cell</string>
+    <string name="current_multiplier_suggestion">Hệ số đề xuất: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Đo theo bộ đếm điện tích của thiết bị này. Nhấn để áp dụng</string>
+    <string-array name="current_unit_options">
+        <item>Tự động</item>
+        <item>Microampe (µA)</item>
+        <item>Miliampe (mA)</item>
+    </string-array>
 </resources>
     

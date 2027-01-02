@@ -465,5 +465,18 @@
     <string name="deep_idling_count">심층 유휴 횟수</string>
     <string name="light_idling_time">경미한 유휴 시간</string>
     <string name="light_idling_count">경미한 유휴 횟수</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">전류 단위</string>
+    <string name="current_unit_desc">기기가 배터리 전류를 보고하는 단위입니다. 전류가 0 mA로 표시되거나 지나치게 높을 때만 변경하세요</string>
+    <string name="current_multiplier">전류 배율</string>
+    <string name="current_multiplier_desc">일부 듀얼 셀 배터리 기기처럼 전류의 일부만 보고하는 기기의 값을 보정합니다</string>
+    <string name="current_multiplier_suggestion">권장 배율: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">이 기기의 충전량 카운터를 기준으로 측정했습니다. 탭하여 적용</string>
+    <string-array name="current_unit_options">
+        <item>자동</item>
+        <item>마이크로암페어(µA)</item>
+        <item>밀리암페어(mA)</item>
+    </string-array>
 </resources>
     

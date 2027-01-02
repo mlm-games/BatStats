@@ -1,5 +1,6 @@
 package app.batstats.battery.util
 
+import android.os.BatteryManager
 import app.batstats.battery.BatteryGraph
 import app.batstats.battery.data.db.BatterySample
 import kotlinx.coroutines.flow.first
@@ -16,17 +17,26 @@ object TimeEstimator {
     fun etaString(sample: BatterySample?): String? {
         sample ?: return null
         val level = sample.levelPercent ?: return null
-        val currentMa = ((sample.currentNowUa ?: return null) / 1000.0).roundToInt()
-        val cap = 4000 // lightweight, async better: capacityGuessMah(); but avoid suspend here
-        return if (sample.plugged != 0 && currentMa > 0) {
+        // The sign of the current differs between vendors, so the direction comes from the status
+        val currentMa = abs(((sample.currentNowUa ?: return null) / 1000.0).roundToInt())
+        if (currentMa == 0) return null
+        val cap = capacityFromCounterMah(sample, level) ?: 4000.0
+        return if (sample.status == BatteryManager.BATTERY_STATUS_CHARGING) {
             val remMah = cap * (100 - level) / 100.0
             val hours = remMah / currentMa
             "Est. full in ${formatHours(hours)}"
-        } else if (sample.plugged == 0 && currentMa < 0) {
+        } else if (sample.plugged == 0) {
             val remMah = cap * (level) / 100.0
-            val hours = remMah / abs(currentMa)
+            val hours = remMah / currentMa
             "Est. empty in ${formatHours(hours)}"
         } else null
+    }
+
+    /** The charge counter holds the remaining charge, so counter / level gives the full capacity. */
+    private fun capacityFromCounterMah(sample: BatterySample, level: Int): Double? {
+        val counterUah = sample.chargeCounterUah ?: return null
+        if (level < 10) return null // too coarse
+        return (counterUah / 1000.0 / level * 100).takeIf { it in 1000.0..30_000.0 }
     }
 
     private fun formatHours(h: Double): String {

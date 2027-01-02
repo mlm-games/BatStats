@@ -465,5 +465,18 @@
     <string name="deep_idling_count">شمار بیکاری عمیق</string>
     <string name="light_idling_time">زمان بیکاری سبک</string>
     <string name="light_idling_count">شمار بیکاری سبک</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">واحد جریان</string>
+    <string name="current_unit_desc">واحدی که دستگاه جریان باتری را با آن گزارش می‌کند. فقط اگر جریان 0 mA نشان داده می‌شود یا بیش از حد زیاد است آن را تغییر دهید</string>
+    <string name="current_multiplier">ضریب جریان</string>
+    <string name="current_multiplier_desc">دستگاه‌هایی را که فقط بخشی از جریان را گزارش می‌کنند اصلاح می‌کند، مانند برخی دستگاه‌های دارای باتری دو سلولی</string>
+    <string name="current_multiplier_suggestion">ضریب پیشنهادی: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">بر اساس شمارنده شارژ این دستگاه اندازه‌گیری شده است. برای اعمال ضربه بزنید</string>
+    <string-array name="current_unit_options">
+        <item>خودکار</item>
+        <item>میکروآمپر (µA)</item>
+        <item>میلی‌آمپر (mA)</item>
+    </string-array>
 </resources>
     

@@ -505,5 +505,18 @@
     <string name="deep_idling_count">عدد مرات التهدئة العميقة</string>
     <string name="light_idling_time">مدة التهدئة الخفيفة</string>
     <string name="light_idling_count">عدد مرات التهدئة الخفيفة</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">وحدة التيار</string>
+    <string name="current_unit_desc">الوحدة التي يبلغ بها الجهاز عن تيار البطارية. غيّرها فقط إذا ظهر التيار 0 mA أو كان مرتفعًا جدًا</string>
+    <string name="current_multiplier">مضاعف التيار</string>
+    <string name="current_multiplier_desc">يصحح الأجهزة التي تبلغ عن جزء من التيار فقط، مثل بعض الأجهزة ذات البطارية ثنائية الخلية</string>
+    <string name="current_multiplier_suggestion">المضاعف المقترح: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">تم القياس وفق عداد الشحن في هذا الجهاز. اضغط للتطبيق</string>
+    <string-array name="current_unit_options">
+        <item>تلقائي</item>
+        <item>ميكروأمبير (µA)</item>
+        <item>ملي أمبير (mA)</item>
+    </string-array>
 </resources>
     

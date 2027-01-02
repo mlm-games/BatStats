@@ -46,6 +46,11 @@ object BatStatsSettingsKeys {
     const val ALERT_SOUND = "batstats.settings.alert_sound"
     const val ALERT_VIBRATION = "batstats.settings.alert_vibration"
 
+    const val CURRENT_UNIT = "batstats.settings.current_unit"
+    const val CURRENT_UNIT_DESCRIPTION = "batstats.settings.current_unit.description"
+    const val CURRENT_MULTIPLIER = "batstats.settings.current_multiplier"
+    const val CURRENT_MULTIPLIER_DESCRIPTION = "batstats.settings.current_multiplier.description"
+
     const val THEME = "batstats.settings.theme"
     const val DYNAMIC_COLORS = "batstats.settings.dynamic_colors"
     const val PURE_BLACK_OLED = "batstats.settings.pure_black_oled"
@@ -68,6 +73,8 @@ object BatStatsSettingsKeys {
     const val SCREEN_OFF_SAMPLING_OPTIONS = "batstats.settings.screen_off_sampling.options"
     const val DETAILED_STATS_INTERVAL_OPTIONS =
         "batstats.settings.detailed_stats_interval.options"
+    const val CURRENT_UNIT_OPTIONS = "batstats.settings.current_unit.options"
+    const val CURRENT_MULTIPLIER_OPTIONS = "batstats.settings.current_multiplier.options"
     const val THEME_OPTIONS = "batstats.settings.theme.options"
     const val CHART_TIME_RANGE_OPTIONS = "batstats.settings.chart_time_range.options"
     const val TEMPERATURE_UNIT_OPTIONS = "batstats.settings.temperature_unit.options"

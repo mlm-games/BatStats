@@ -510,4 +510,22 @@
         <item>1 year</item>
         <item>Forever</item>
     </string-array>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Current Unit</string>
+    <string name="current_unit_desc">Unit in which the device reports battery current. Change it only if the current is shown as 0 mA or is far too high</string>
+    <string name="current_multiplier">Current Multiplier</string>
+    <string name="current_multiplier_desc">Corrects devices that report only part of the current, such as some with dual-cell batteries</string>
+    <string name="current_multiplier_suggestion">Suggested multiplier: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Measured against the charge counter of this device. Tap to apply</string>
+    <string-array name="current_unit_options">
+        <item>Automatic</item>
+        <item>Microamps (µA)</item>
+        <item>Milliamps (mA)</item>
+    </string-array>
+    <string-array name="current_multiplier_options" translatable="false">
+        <item>×1</item>
+        <item>×2</item>
+        <item>×0.5</item>
+    </string-array>
 </resources>

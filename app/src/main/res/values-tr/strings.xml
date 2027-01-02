@@ -465,5 +465,18 @@
     <string name="deep_idling_count">Derin boşta kalma sayısı</string>
     <string name="light_idling_time">Hafif boşta kalma süresi</string>
     <string name="light_idling_count">Hafif boşta kalma sayısı</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Akım birimi</string>
+    <string name="current_unit_desc">Cihazın pil akımını bildirdiği birim. Yalnızca akım 0 mA görünüyorsa veya çok yüksekse değiştirin</string>
+    <string name="current_multiplier">Akım çarpanı</string>
+    <string name="current_multiplier_desc">Bazı çift hücreli pilli cihazlar gibi akımın yalnızca bir kısmını bildiren cihazları düzeltir</string>
+    <string name="current_multiplier_suggestion">Önerilen çarpan: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Bu cihazın şarj sayacına göre ölçüldü. Uygulamak için dokunun</string>
+    <string-array name="current_unit_options">
+        <item>Otomatik</item>
+        <item>Mikroamper (µA)</item>
+        <item>Miliamper (mA)</item>
+    </string-array>
 </resources>
     

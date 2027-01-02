@@ -485,5 +485,18 @@
     <string name="deep_idling_count">Число глубоких простоев</string>
     <string name="light_idling_time">Время лёгкого простоя</string>
     <string name="light_idling_count">Число лёгких простоев</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Единица тока</string>
+    <string name="current_unit_desc">Единица, в которой устройство сообщает ток батареи. Меняйте, только если ток отображается как 0 мА или сильно завышен</string>
+    <string name="current_multiplier">Множитель тока</string>
+    <string name="current_multiplier_desc">Исправляет показания устройств, которые сообщают только часть тока, например некоторых с двухэлементной батареей</string>
+    <string name="current_multiplier_suggestion">Рекомендуемый множитель: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Измерено по счётчику заряда этого устройства. Нажмите, чтобы применить</string>
+    <string-array name="current_unit_options">
+        <item>Автоматически</item>
+        <item>Микроамперы (мкА)</item>
+        <item>Миллиамперы (мА)</item>
+    </string-array>
 </resources>
     

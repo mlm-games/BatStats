@@ -475,5 +475,18 @@
     <string name="deep_idling_count">Recuento de inactividad profunda</string>
     <string name="light_idling_time">Tiempo de inactividad ligera</string>
     <string name="light_idling_count">Recuento de inactividad ligera</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Unidad de corriente</string>
+    <string name="current_unit_desc">Unidad en la que el dispositivo indica la corriente de la batería. Cámbiala solo si la corriente aparece como 0 mA o es demasiado alta</string>
+    <string name="current_multiplier">Multiplicador de corriente</string>
+    <string name="current_multiplier_desc">Corrige los dispositivos que solo indican parte de la corriente, como algunos con batería de doble celda</string>
+    <string name="current_multiplier_suggestion">Multiplicador sugerido: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Medido con el contador de carga de este dispositivo. Toca para aplicar</string>
+    <string-array name="current_unit_options">
+        <item>Automática</item>
+        <item>Microamperios (µA)</item>
+        <item>Miliamperios (mA)</item>
+    </string-array>
 </resources>
     

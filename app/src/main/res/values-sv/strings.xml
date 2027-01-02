@@ -465,5 +465,18 @@
     <string name="deep_idling_count">Antal djupa viloläge</string>
     <string name="light_idling_time">Tid i lätt vila</string>
     <string name="light_idling_count">Antal lätt vila</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Strömenhet</string>
+    <string name="current_unit_desc">Enhet som enheten rapporterar batteriströmmen i. Ändra bara om strömmen visas som 0 mA eller är alldeles för hög</string>
+    <string name="current_multiplier">Strömmultiplikator</string>
+    <string name="current_multiplier_desc">Korrigerar enheter som bara rapporterar en del av strömmen, till exempel vissa med tvåcellsbatteri</string>
+    <string name="current_multiplier_suggestion">Föreslagen multiplikator: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Uppmätt mot enhetens laddningsräknare. Tryck för att använda</string>
+    <string-array name="current_unit_options">
+        <item>Automatiskt</item>
+        <item>Mikroampere (µA)</item>
+        <item>Milliampere (mA)</item>
+    </string-array>
 </resources>
     

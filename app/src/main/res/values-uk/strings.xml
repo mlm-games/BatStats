@@ -485,5 +485,18 @@
     <string name="deep_idling_count">Кількість глибоких простоїв</string>
     <string name="light_idling_time">Час легкого простою</string>
     <string name="light_idling_count">Кількість легких простоїв</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Одиниця струму</string>
+    <string name="current_unit_desc">Одиниця, у якій пристрій повідомляє струм батареї. Змінюйте, лише якщо струм показано як 0 мА або він значно завищений</string>
+    <string name="current_multiplier">Множник струму</string>
+    <string name="current_multiplier_desc">Виправляє покази пристроїв, які повідомляють лише частину струму, наприклад деяких із двоелементною батареєю</string>
+    <string name="current_multiplier_suggestion">Рекомендований множник: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Виміряно за лічильником заряду цього пристрою. Торкніться, щоб застосувати</string>
+    <string-array name="current_unit_options">
+        <item>Автоматично</item>
+        <item>Мікроампери (мкА)</item>
+        <item>Міліампери (мА)</item>
+    </string-array>
 </resources>
     

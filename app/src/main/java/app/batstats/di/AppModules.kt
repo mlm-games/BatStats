@@ -82,7 +82,7 @@ val appModule = module {
     }
 
     single { ExportImportManager(androidContext(), get()) }
-    single { BatteryCurrentReader(androidContext()) }
+    single { BatteryCurrentReader(androidContext(), get(), get()) }
     single { BatteryRepository(androidContext(), get(), get(), get(), get()) }
 
     single { AdvancedDrainTracker(androidContext(), get(), get(), get(), get(), get()) }

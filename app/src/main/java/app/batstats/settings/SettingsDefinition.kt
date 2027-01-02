@@ -75,6 +75,32 @@ data class AppSettings(
     val trackForegroundApps: Boolean = true,
 
     @Setting(
+        title = "Current Unit",
+        titleKey = BatStatsSettingsKeys.CURRENT_UNIT,
+        description = "Unit in which the device reports battery current. Change it only if the current is shown as 0 mA or is far too high",
+        descriptionKey = BatStatsSettingsKeys.CURRENT_UNIT_DESCRIPTION,
+        category = General::class,
+        type = Dropdown::class,
+        options = ["Automatic", "Microamps (µA)", "Milliamps (mA)"],
+        optionsKey = BatStatsSettingsKeys.CURRENT_UNIT_OPTIONS,
+        key = "current_unit_index"
+    )
+    val currentUnitIndex: Int = 0,
+
+    @Setting(
+        title = "Current Multiplier",
+        titleKey = BatStatsSettingsKeys.CURRENT_MULTIPLIER,
+        description = "Corrects devices that report only part of the current, such as some with dual-cell batteries",
+        descriptionKey = BatStatsSettingsKeys.CURRENT_MULTIPLIER_DESCRIPTION,
+        category = General::class,
+        type = Dropdown::class,
+        options = ["×1", "×2", "×0.5"],
+        optionsKey = BatStatsSettingsKeys.CURRENT_MULTIPLIER_OPTIONS,
+        key = "current_multiplier_index"
+    )
+    val currentMultiplierIndex: Int = 0,
+
+    @Setting(
         title = "Detailed Stats Interval",
         titleKey = BatStatsSettingsKeys.DETAILED_STATS_INTERVAL,
         description = "How often to collect detailed battery stats via Shizuku/Root/ADB.",
@@ -363,6 +389,17 @@ val AppSettings.chartTimeRangeMs: Long
     }
 
 val AppSettings.useFahrenheit: Boolean get() = temperatureUnitIndex == 1
+
+enum class CurrentUnit { AUTO, MICROAMPS, MILLIAMPS }
+
+val AppSettings.currentUnit: CurrentUnit
+    get() = CurrentUnit.entries.getOrElse(currentUnitIndex) { CurrentUnit.AUTO }
+
+/** In the order of the "Current Multiplier" options. */
+val CURRENT_MULTIPLIERS = listOf(1.0, 2.0, 0.5)
+
+val AppSettings.currentMultiplier: Double
+    get() = CURRENT_MULTIPLIERS.getOrElse(currentMultiplierIndex) { 1.0 }
 
 enum class ScreenOffMode { FOLLOW, SLOW, PAUSE }
 

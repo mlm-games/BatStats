@@ -485,5 +485,18 @@
     <string name="deep_idling_count">Liczba głębokiego bezczynności</string>
     <string name="light_idling_time">Czas lekkiego bezczynności</string>
     <string name="light_idling_count">Liczba lekkiego bezczynności</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Jednostka prądu</string>
+    <string name="current_unit_desc">Jednostka, w której urządzenie podaje prąd baterii. Zmień ją tylko wtedy, gdy prąd wynosi 0 mA lub jest o wiele za wysoki</string>
+    <string name="current_multiplier">Mnożnik prądu</string>
+    <string name="current_multiplier_desc">Koryguje urządzenia, które podają tylko część prądu, na przykład niektóre z baterią dwuogniwową</string>
+    <string name="current_multiplier_suggestion">Sugerowany mnożnik: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Zmierzono na podstawie licznika ładunku tego urządzenia. Dotknij, aby zastosować</string>
+    <string-array name="current_unit_options">
+        <item>Automatycznie</item>
+        <item>Mikroampery (µA)</item>
+        <item>Miliampery (mA)</item>
+    </string-array>
 </resources>
     

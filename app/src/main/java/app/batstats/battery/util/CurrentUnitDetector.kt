@@ -9,11 +9,24 @@ import kotlin.math.abs
  * The reported current is integrated over time and compared with the change of the charge counter,
  * which is in microamp-hours. The two candidate units are a factor of 1000 apart, so sparse
  * sampling or a dual-cell factor of two cannot change the outcome.
+ *
+ * Once the unit is known, the same comparison over a longer period gives [measuredFactor], the
+ * remaining error of the reported current.
  */
 class CurrentUnitDetector(initialMilliamps: Boolean = false) {
     var isMilliamps: Boolean = initialMilliamps
         private set
 
+    /**
+     * Charge counter change divided by reported charge, or null until enough was measured. The median
+     * of several measurements, because the counter can jump, e.g. when charging reaches 100 %.
+     */
+    var measuredFactor: Double? = null
+        private set
+
+    private val recentFactors = ArrayDeque<Double>()
+    private var totalUah = 0.0
+    private var totalRawHours = 0.0
     private var microampsConfirmed = false
     private var lastTimeMs = 0L
     private var lastRaw = 0L
@@ -25,11 +38,9 @@ class CurrentUnitDetector(initialMilliamps: Boolean = false) {
     private var rawHours = 0.0
 
     fun onReading(raw: Long, chargeCounterUah: Long, timeMs: Long) {
-        if (microampsConfirmed) return
-        if (abs(raw) >= MAX_PLAUSIBLE_MA) {
+        if (!microampsConfirmed && abs(raw) >= MAX_PLAUSIBLE_MA) {
             microampsConfirmed = true
-            isMilliamps = false
-            return
+            setUnit(milliamps = false)
         }
         if (chargeCounterUah <= 0) return
 
@@ -49,7 +60,8 @@ class CurrentUnitDetector(initialMilliamps: Boolean = false) {
                 rawHours += (abs(raw) + abs(lastRaw)) / 2.0 * elapsedMs / MS_PER_HOUR
                 val movedUah = abs(chargeCounterUah - start)
                 if (movedUah >= MIN_COUNTER_CHANGE_UAH && rawHours > 0.0) {
-                    isMilliamps = movedUah / rawHours > UNIT_RATIO_THRESHOLD
+                    if (!microampsConfirmed) setUnit(milliamps = movedUah / rawHours > UNIT_RATIO_THRESHOLD)
+                    addToFactor(movedUah, rawHours)
                     windowStartUah = chargeCounterUah
                     rawHours = 0.0
                 }
@@ -61,12 +73,38 @@ class CurrentUnitDetector(initialMilliamps: Boolean = false) {
         lastCounterUah = chargeCounterUah
     }
 
+    private fun setUnit(milliamps: Boolean) {
+        if (milliamps == isMilliamps) return
+        isMilliamps = milliamps
+        measuredFactor = null
+        recentFactors.clear()
+        totalUah = 0.0
+        totalRawHours = 0.0
+    }
+
+    private fun addToFactor(movedUah: Long, rawHours: Double) {
+        totalUah += movedUah
+        totalRawHours += rawHours
+        if (totalUah >= MIN_FACTOR_CHANGE_UAH) {
+            recentFactors.addLast(totalUah / toMicroamps(1) / totalRawHours)
+            if (recentFactors.size > MAX_FACTORS) recentFactors.removeFirst()
+            if (recentFactors.size >= MIN_FACTORS) {
+                measuredFactor = recentFactors.sorted()[recentFactors.size / 2]
+            }
+            totalUah = 0.0
+            totalRawHours = 0.0
+        }
+    }
+
     fun toMicroamps(raw: Long): Long = if (isMilliamps) raw * 1000 else raw
 
     private companion object {
         /** No phone battery carries 20 A, so a reading this large can only be microamps. */
         const val MAX_PLAUSIBLE_MA = 20_000L
         const val MIN_COUNTER_CHANGE_UAH = 10_000L
+        const val MIN_FACTOR_CHANGE_UAH = 500_000.0
+        const val MIN_FACTORS = 3
+        const val MAX_FACTORS = 5
         const val MAX_GAP_MS = 10 * 60_000L
         const val MS_PER_HOUR = 3_600_000.0
 

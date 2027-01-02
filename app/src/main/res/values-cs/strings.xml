@@ -485,5 +485,18 @@
     <string name="deep_idling_count">Počet hluboké nečinnosti</string>
     <string name="light_idling_time">Čas lehké nečinnosti</string>
     <string name="light_idling_count">Počet lehké nečinnosti</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Jednotka proudu</string>
+    <string name="current_unit_desc">Jednotka, ve které zařízení hlásí proud baterie. Měňte ji, jen pokud se proud zobrazuje jako 0 mA nebo je příliš vysoký</string>
+    <string name="current_multiplier">Násobitel proudu</string>
+    <string name="current_multiplier_desc">Opravuje zařízení, která hlásí jen část proudu, například některá s dvoučlánkovou baterií</string>
+    <string name="current_multiplier_suggestion">Doporučený násobitel: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Změřeno podle počítadla náboje tohoto zařízení. Klepnutím použijete</string>
+    <string-array name="current_unit_options">
+        <item>Automaticky</item>
+        <item>Mikroampéry (µA)</item>
+        <item>Miliampéry (mA)</item>
+    </string-array>
 </resources>
     

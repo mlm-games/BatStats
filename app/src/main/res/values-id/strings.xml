@@ -465,5 +465,18 @@
     <string name="deep_idling_count">Jumlah tidak aktif mendalam</string>
     <string name="light_idling_time">Waktu tidak aktif ringan</string>
     <string name="light_idling_count">Jumlah tidak aktif ringan</string>
+
+    <!-- Battery current correction -->
+    <string name="current_unit">Satuan arus</string>
+    <string name="current_unit_desc">Satuan yang digunakan perangkat untuk melaporkan arus baterai. Ubah hanya jika arus ditampilkan 0 mA atau terlalu tinggi</string>
+    <string name="current_multiplier">Pengali arus</string>
+    <string name="current_multiplier_desc">Mengoreksi perangkat yang hanya melaporkan sebagian arus, seperti beberapa perangkat dengan baterai sel ganda</string>
+    <string name="current_multiplier_suggestion">Pengali yang disarankan: %1$s</string>
+    <string name="current_multiplier_suggestion_desc">Diukur berdasarkan penghitung muatan perangkat ini. Ketuk untuk menerapkan</string>
+    <string-array name="current_unit_options">
+        <item>Otomatis</item>
+        <item>Mikroampere (µA)</item>
+        <item>Miliampere (mA)</item>
+    </string-array>
 </resources>
     

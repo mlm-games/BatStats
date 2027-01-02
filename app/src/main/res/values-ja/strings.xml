@@ -478,5 +478,9 @@
         <item>マイクロアンペア (µA)</item>
         <item>ミリアンペア (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">満充電まで約%1$s</string>
+    <string name="eta_empty">残量切れまで約%1$s</string>
 </resources>
     

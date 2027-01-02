@@ -488,5 +488,9 @@
         <item>Microamperios (µA)</item>
         <item>Miliamperios (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Carga completa en aprox. %1$s</string>
+    <string name="eta_empty">Se agotará en aprox. %1$s</string>
 </resources>
     

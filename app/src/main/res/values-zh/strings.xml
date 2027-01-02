@@ -478,5 +478,9 @@
         <item>微安 (µA)</item>
         <item>毫安 (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">预计 %1$s后充满</string>
+    <string name="eta_empty">预计 %1$s后耗尽</string>
 </resources>
     

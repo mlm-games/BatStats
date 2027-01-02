@@ -478,5 +478,9 @@
         <item>Mikroamper (µA)</item>
         <item>Milliamper (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Feltöltésig kb. %1$s</string>
+    <string name="eta_empty">Lemerülésig kb. %1$s</string>
 </resources>
     

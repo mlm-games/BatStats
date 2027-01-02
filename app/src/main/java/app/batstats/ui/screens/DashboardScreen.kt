@@ -95,6 +95,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
@@ -305,7 +306,7 @@ private fun HeroBatteryCard(
 
                 Spacer(Modifier.height(14.dp))
 
-                val eta = TimeEstimator.etaString(rt.sample)
+                val eta = TimeEstimator.etaString(LocalContext.current, rt.sample)
                 AnimatedContent(
                     targetState = eta,
                     transitionSpec = {

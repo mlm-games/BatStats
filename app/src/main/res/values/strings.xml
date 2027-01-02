@@ -528,4 +528,8 @@
         <item>×2</item>
         <item>×0.5</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Est. full in %1$s</string>
+    <string name="eta_empty">Est. empty in %1$s</string>
 </resources>

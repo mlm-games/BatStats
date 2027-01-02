@@ -498,5 +498,9 @@
         <item>Мікроампери (мкА)</item>
         <item>Міліампери (мА)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">До повного заряду: ~%1$s</string>
+    <string name="eta_empty">До повного розряду: ~%1$s</string>
 </resources>
     

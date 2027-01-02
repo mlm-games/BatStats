@@ -488,5 +488,9 @@
         <item>Microampères (µA)</item>
         <item>Milliampères (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Pleine dans environ %1$s</string>
+    <string name="eta_empty">Vide dans environ %1$s</string>
 </resources>
     

@@ -478,5 +478,9 @@
         <item>Microampe (µA)</item>
         <item>Miliampe (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Đầy pin sau khoảng %1$s</string>
+    <string name="eta_empty">Hết pin sau khoảng %1$s</string>
 </resources>
     

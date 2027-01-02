@@ -518,5 +518,9 @@
         <item>ميكروأمبير (µA)</item>
         <item>ملي أمبير (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">يكتمل الشحن خلال %1$s تقريبًا</string>
+    <string name="eta_empty">تنفد البطارية خلال %1$s تقريبًا</string>
 </resources>
     

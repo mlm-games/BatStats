@@ -478,5 +478,9 @@
         <item>Microampère (µA)</item>
         <item>Milliampère (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Vol over ca. %1$s</string>
+    <string name="eta_empty">Leeg over ca. %1$s</string>
 </resources>
     

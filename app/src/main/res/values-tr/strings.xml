@@ -478,5 +478,9 @@
         <item>Mikroamper (µA)</item>
         <item>Miliamper (mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">Tahmini dolma süresi: %1$s</string>
+    <string name="eta_empty">Tahmini bitme süresi: %1$s</string>
 </resources>
     

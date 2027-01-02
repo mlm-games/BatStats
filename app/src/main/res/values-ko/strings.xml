@@ -478,5 +478,9 @@
         <item>마이크로암페어(µA)</item>
         <item>밀리암페어(mA)</item>
     </string-array>
+
+    <!-- Time estimate, the argument is a formatted duration -->
+    <string name="eta_full">완충까지 약 %1$s</string>
+    <string name="eta_empty">방전까지 약 %1$s</string>
 </resources>
     

@@ -11,6 +11,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.content.ContextCompat
 import app.batstats.battery.shizuku.ShizukuBridge
+import app.batstats.battery.util.BatteryCurrentReader
 import app.batstats.battery.util.BatteryStatsParser
 import app.batstats.battery.util.ShellRunner
 import app.batstats.settings.AppSettings
@@ -30,6 +31,7 @@ class AdvancedDrainTracker(
     private val shizukuBridge: ShizukuBridge,
     private val shellRunner: ShellRunner,
     private val settingsRepository: SettingsRepository<AppSettings>,
+    private val currentReader: BatteryCurrentReader,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 ) {
     companion object {
@@ -345,13 +347,7 @@ class AdvancedDrainTracker(
         }
     }
     
-    private fun getCurrentNowMa(): Int {
-        var current = batteryManager.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
-        if (current == 0L || current == Long.MIN_VALUE) {
-            current = batteryManager.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_AVERAGE)
-        }
-        return (current / 1000).toInt()
-    }
+    private fun getCurrentNowMa(): Int = (currentReader.readMicroamps() / 1000).toInt()
     
     private fun isCharging(): Boolean {
         val intent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))

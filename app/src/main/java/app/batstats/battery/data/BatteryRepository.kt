@@ -9,6 +9,7 @@ import app.batstats.battery.data.db.BatteryDatabase
 import app.batstats.battery.data.db.BatterySample
 import app.batstats.battery.data.db.ChargeSession
 import app.batstats.battery.data.db.SessionType
+import app.batstats.battery.util.BatteryCurrentReader
 import app.batstats.battery.util.Notifier
 import app.batstats.settings.AppSettings
 import app.batstats.settings.ScreenOffMode
@@ -36,6 +37,7 @@ class BatteryRepository(
     private val context: Context,
     private val db: BatteryDatabase,
     private val settingsRepository: SettingsRepository<AppSettings>,
+    private val currentReader: BatteryCurrentReader,
     private val scope: CoroutineScope
 ) {
     private val batteryDao = db.batteryDao()
@@ -213,12 +215,7 @@ class BatteryRepository(
 
         // Get Instantaneous Current (MicroAmperes)
         // This property is not in the intent, must be queried from manager
-        var currentNow = batteryManager.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
-
-        // Some devices report average instead of instantaneous
-        if (currentNow == 0L || currentNow == Long.MIN_VALUE) {
-            currentNow = batteryManager.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_AVERAGE)
-        }
+        val currentNow = currentReader.readMicroamps()
 
         // Calculate Power (mW) = (uA * mV) / 1,000,000
         val powerMw = (abs(currentNow) * voltage) / 1_000_000f

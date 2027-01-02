@@ -8,6 +8,7 @@ import app.batstats.battery.drain.AdvancedDrainTracker
 import app.batstats.battery.drain.DrainNotificationManager
 import app.batstats.battery.shizuku.BstatsCollector
 import app.batstats.battery.shizuku.ShizukuBridge
+import app.batstats.battery.util.BatteryCurrentReader
 import app.batstats.battery.util.DetailedStatsCollector
 import app.batstats.battery.util.ShellRunner
 import app.batstats.settings.AppSettings
@@ -81,9 +82,10 @@ val appModule = module {
     }
 
     single { ExportImportManager(androidContext(), get()) }
-    single { BatteryRepository(androidContext(), get(), get(), get()) }
+    single { BatteryCurrentReader(androidContext()) }
+    single { BatteryRepository(androidContext(), get(), get(), get(), get()) }
 
-    single { AdvancedDrainTracker(androidContext(), get(), get(), get(), get()) }
+    single { AdvancedDrainTracker(androidContext(), get(), get(), get(), get(), get()) }
     single { DrainNotificationManager(androidContext(), get()) }
 
     viewModel { DashboardViewModel(androidApplication(), get(), get()) }

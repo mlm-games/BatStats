@@ -24,6 +24,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
@@ -130,6 +131,7 @@ private fun CurrentStateCard(state: DrainState) {
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                .compositeOver(MaterialTheme.colorScheme.surface)
         )
     ) {
         Row(
@@ -422,6 +424,7 @@ private fun DeepSleepCard(state: DrainState) {
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.elevatedCardColors(
             containerColor = Color(0xFF4CAF50).copy(alpha = 0.1f)
+                .compositeOver(MaterialTheme.colorScheme.surface)
         )
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -640,6 +643,7 @@ private fun SessionSummaryCard(state: DrainState) {
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.3f)
+                .compositeOver(MaterialTheme.colorScheme.surface)
         )
     ) {
         Column(modifier = Modifier.padding(16.dp)) {

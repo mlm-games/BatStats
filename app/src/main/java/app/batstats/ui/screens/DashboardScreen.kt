@@ -1,5 +1,6 @@
 package app.batstats.ui.screens
 
+import android.os.BatteryManager
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -300,6 +301,12 @@ private fun HeroBatteryCard(
                     level = rt.level,
                     isCharging = rt.plugged != 0,
                     current = rt.currentMa,
+                    // The sign of the current differs between vendors, so prefer the status
+                    isCurrentIncoming = when (rt.sample?.status) {
+                        BatteryManager.BATTERY_STATUS_CHARGING -> true
+                        BatteryManager.BATTERY_STATUS_DISCHARGING -> false
+                        else -> rt.currentMa > 0
+                    },
                     modifier = Modifier.size(180.dp)
                 )
 
@@ -341,6 +348,7 @@ private fun CircularBatteryIndicator(
     level: Int?,
     isCharging: Boolean,
     current: Int,
+    isCurrentIncoming: Boolean,
     modifier: Modifier = Modifier
 ) {
     val progress by animateFloatAsState(
@@ -418,10 +426,10 @@ private fun CircularBatteryIndicator(
                     modifier = Modifier.padding(top = 4.dp)
                 ) {
                     Icon(
-                        imageVector = if (current > 0) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
+                        imageVector = if (isCurrentIncoming) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = if (current > 0) colors.primary else colors.error
+                        tint = if (isCurrentIncoming) colors.primary else colors.error
                     )
                     Text(
                         text = stringResource(R.string.current_ma, kotlin.math.abs(current).toString()),
